@@ -97,6 +97,19 @@ Canvas ──POST /api/workflows──▶ SQLite
 
 **Topological order + a runtime "inbox".** Sorting once (Kahn) both detects cycles and guarantees that when a node is reached, all of its predecessors have resolved — so the join/skip decision is a simple subset check, no extra passes.
 
+### What I built vs. deferred (time management)
+
+Built the full spine end to end: data models, save/load, the execution engine (topological order + join/barrier + skip propagation), the subprocess sandbox with a per-node timeout, the React Flow canvas with custom dynamic-handle nodes, the Monaco config panel, run + colour-coded results, the starter branching scenario, and engine unit tests. Deliberately deferred the brief's non-goals — auth/multi-user, workflow versioning, real-time progress streaming, drag-to-reorder, heavy styling, and broad test coverage — to keep the architecture clean within the time budget.
+
+## What I'd do with more time
+
+- **Real sandbox** — run each node in a locked-down container or microVM (no network, read-only FS, non-root, cgroup CPU/memory limits) instead of a bare subprocess.
+- **Run history & observability** — a runs list, re-run, and partial re-execution from a failed node, plus structured logs and metrics.
+- **Richer graph semantics** — an explicit merge policy when multiple edges feed one input handle, and per-handle type hints validated before a run.
+- **Live progress** — stream per-node status over WebSocket instead of returning the whole report at the end.
+- **More tests** — API integration tests via FastAPI's `TestClient`, and frontend component/e2e tests covering the canvas and a full run.
+- **Resilience** — retries/backoff for flaky nodes and graceful handling of large payloads.
+
 ## Project layout
 
 ```
