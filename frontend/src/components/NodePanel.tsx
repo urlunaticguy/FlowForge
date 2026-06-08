@@ -9,18 +9,11 @@ function csvToList(value: string): string[] {
     .filter(Boolean);
 }
 
-const STATUS_STYLE: Record<string, { bg: string; fg: string }> = {
-  success: { bg: "#dcfce7", fg: "#166534" },
-  error: { bg: "#fee2e2", fg: "#991b1b" },
-  skipped: { bg: "#f1f5f9", fg: "#475569" },
-};
-
 function ResultView({ result }: { result: NodeRunResult }) {
-  const s = STATUS_STYLE[result.status] ?? STATUS_STYLE.skipped;
   return (
-    <div style={{ marginTop: 12 }}>
+    <div className="result" style={{ marginTop: 14 }}>
       <h4>Last run</h4>
-      <span className="pill" style={{ background: s.bg, color: s.fg }}>
+      <span className={`pill pill-${result.status}`}>
         {result.status} · {result.duration_ms} ms
       </span>
       {result.output != null && (

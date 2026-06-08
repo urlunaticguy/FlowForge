@@ -22,7 +22,7 @@ export default function App() {
       applyRun(report);
       const skipped = report.results.filter((r) => r.status === "skipped").length;
       const errored = report.results.filter((r) => r.status === "error").length;
-      setMessage(`Run ${report.status} · ${report.results.length} nodes · ${skipped} skipped · ${errored} errored`);
+      setMessage(`Run ${report.status} - ${report.results.length} nodes, ${skipped} skipped, ${errored} errored`);
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Run failed");
     } finally {
@@ -47,7 +47,10 @@ export default function App() {
     <ReactFlowProvider>
       <div className="app">
         <header className="toolbar">
-          <strong>FlowForge</strong>
+          <span className="brand">
+            <span className="brand-mark">FF</span>
+            FlowForge
+          </span>
           <input
             className="input name-input"
             value={name}
@@ -60,7 +63,7 @@ export default function App() {
             Save
           </button>
           <button className="btn btn-primary" onClick={handleSaveAndRun} disabled={busy}>
-            {busy ? "Running…" : "▶ Run"}
+            {busy ? "Running..." : "Run"}
           </button>
         </header>
 

@@ -7,10 +7,10 @@ export function Sidebar() {
     <aside className="sidebar">
       <h3>Nodes</h3>
       <button className="btn" onClick={() => addNode("trigger")}>
-        + Trigger node
+        <span className="dot dot-trigger" /> Trigger node
       </button>
       <button className="btn" onClick={() => addNode("code")}>
-        + Code node
+        <span className="dot dot-code" /> Code node
       </button>
 
       <h3 style={{ marginTop: 20 }}>Workflow</h3>

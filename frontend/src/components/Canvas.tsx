@@ -15,17 +15,19 @@ export function Canvas() {
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
+      defaultEdgeOptions={{ type: "smoothstep", animated: true }}
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onConnect={onConnect}
       onNodeClick={(_, node) => setSelected(node.id)}
       onPaneClick={() => setSelected(null)}
       fitView
+      proOptions={{ hideAttribution: false }}
       deleteKeyCode={["Backspace", "Delete"]}
     >
-      <Background />
+      <Background gap={18} size={1.5} color="#d8dce6" />
       <Controls />
-      <MiniMap pannable zoomable />
+      <MiniMap pannable zoomable nodeStrokeWidth={2} nodeColor={(n) => (n.type === "trigger" ? "#f59e0b" : "#6366f1")} />
     </ReactFlow>
   );
 }

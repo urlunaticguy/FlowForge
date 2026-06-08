@@ -3,12 +3,6 @@ import type { NodeProps } from "@xyflow/react";
 import { useEffect } from "react";
 import type { FlowNode } from "../types";
 
-const STATUS_COLOR: Record<string, string> = {
-  success: "#16a34a",
-  error: "#dc2626",
-  skipped: "#9ca3af",
-};
-
 const ROW_H = 20;
 const HEAD = 56;
 
@@ -20,60 +14,34 @@ export function CodeNode({ id, data, selected }: NodeProps<FlowNode>) {
     updateNodeInternals(id);
   }, [id, data.inputs, data.outputs, updateNodeInternals]);
 
-  const border = data.status ? STATUS_COLOR[data.status] : selected ? "#6366f1" : "#cbd5e1";
   const rows = Math.max(data.inputs.length, data.outputs.length, 1);
-  const minHeight = HEAD + rows * ROW_H + 8;
+  const minHeight = HEAD + rows * ROW_H + 10;
+  const stateClass = data.status ? `is-${data.status}` : selected ? "is-selected" : "";
 
   return (
-    <div
-      style={{
-        border: `2px solid ${border}`,
-        borderRadius: 8,
-        background: "#fff",
-        minWidth: 180,
-        minHeight,
-        fontSize: 12,
-        position: "relative",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-      }}
-    >
-      <div style={{ padding: "6px 10px", borderBottom: "1px solid #eee", fontWeight: 500 }}>
-        {data.label || "Code node"}
+    <div className={`ff-node ${stateClass}`} style={{ minWidth: 184, minHeight }}>
+      <div className="ff-node__head">
+        <span className="ff-node__chip chip-code">code</span>
+        <span className="ff-node__title">{data.label || "Code node"}</span>
       </div>
-      <div style={{ padding: "6px 10px", color: "#94a3b8", fontFamily: "monospace", fontSize: 11 }}>
-        execute(inputs)
-      </div>
+      <div className="ff-node__sub">execute(inputs)</div>
 
       {data.inputs.map((name, i) => (
-        <div key={`in-${name}`}>
-          <Handle
-            type="target"
-            position={Position.Left}
-            id={name}
-            style={{ top: HEAD + i * ROW_H, width: 9, height: 9, background: "#64748b" }}
-          />
-          <span
-            style={{ position: "absolute", left: 10, top: HEAD + i * ROW_H - 8, fontSize: 10, color: "#64748b" }}
-          >
+        <span key={`in-${name}`}>
+          <Handle type="target" position={Position.Left} id={name} style={{ top: HEAD + i * ROW_H }} />
+          <span className="ff-node__io ff-node__io-in" style={{ top: HEAD + i * ROW_H - 7 }}>
             {name}
           </span>
-        </div>
+        </span>
       ))}
 
       {data.outputs.map((name, i) => (
-        <div key={`out-${name}`}>
-          <Handle
-            type="source"
-            position={Position.Right}
-            id={name}
-            style={{ top: HEAD + i * ROW_H, width: 9, height: 9, background: "#6366f1" }}
-          />
-          <span
-            style={{ position: "absolute", right: 10, top: HEAD + i * ROW_H - 8, fontSize: 10, color: "#6366f1" }}
-          >
+        <span key={`out-${name}`}>
+          <Handle type="source" position={Position.Right} id={name} style={{ top: HEAD + i * ROW_H }} />
+          <span className="ff-node__io ff-node__io-out" style={{ top: HEAD + i * ROW_H - 7 }}>
             {name}
           </span>
-        </div>
+        </span>
       ))}
     </div>
   );
